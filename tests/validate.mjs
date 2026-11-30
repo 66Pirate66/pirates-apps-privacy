@@ -5,7 +5,7 @@ import process from 'node:process';
 const root=path.resolve(import.meta.dirname,'..');
 const translationFiles=['home','shopping','music','website','ui'].map(x=>`assets/i18n/${x}.json`);
 translationFiles.push('assets/i18n/ui-20261130-4.json');
-const required=['index.html','shopping/index.html','music/index.html','website/index.html','assets/style.css','assets/site.js','assets/languages.json',...translationFiles];
+const required=['index.html','shopping/index.html','music/index.html','website/index.html','assets/style.css','assets/site.js','assets/site-20261130-5.js','assets/languages.json',...translationFiles];
 const failures=[];
 for(const file of required)if(!fs.existsSync(path.join(root,file)))failures.push(`missing ${file}`);
 
@@ -30,7 +30,7 @@ for(const file of htmlFiles){
   const text=fs.readFileSync(path.join(root,file),'utf8');
   if(!/<meta charset="utf-8">/i.test(text))failures.push(`${file}: UTF-8 declaration missing`);
   if(!/id="de"/.test(text)||!/id="en"/.test(text))failures.push(`${file}: German or English section missing`);
-  if(!text.includes('assets/site.js')&&!text.includes('../assets/site.js'))failures.push(`${file}: language controller missing`);
+  if(!/assets\/site(?:-20261130-5)?\.js/.test(text))failures.push(`${file}: language controller missing`);
   for(const match of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     const ref=match[1];
     if(/^(?:https?:|mailto:|#)/.test(ref))continue;
