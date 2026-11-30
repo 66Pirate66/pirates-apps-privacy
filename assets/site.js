@@ -30,7 +30,7 @@
       if(!localized){localized=document.createElement('section');localized.dataset.localizedSection='';const anchor=document.querySelector('[data-policy-language],section#de,section#en');anchor?.parentNode.insertBefore(localized,anchor)}
       localized.lang=item.code;localized.dir=item.dir;localized.innerHTML=data[item.code];localized.hidden=false;
     }
-    const uiResponse=await fetch(new URL(`i18n/ui.json?v=${build}`,base));if(uiResponse.ok){const uiData=await uiResponse.json();if(token===request&&uiData[item.code])linkText(uiData[item.code])}
+    const uiResponse=await fetch(new URL('i18n/ui-20261130-4.json',base));if(uiResponse.ok){const uiData=await uiResponse.json();if(token===request&&uiData[item.code])linkText(uiData[item.code])}
     if(updateUrl&&token===request){const u=new URL(location.href);u.searchParams.set('lang',item.code);u.hash=item.code;history.replaceState(null,'',u)}
   }
   fetch(new URL(`languages.json?v=${build}`,base)).then(r=>{if(!r.ok)throw new Error('languages');return r.json()}).then(languages=>{
