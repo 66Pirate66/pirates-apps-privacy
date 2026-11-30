@@ -17,7 +17,7 @@ The site uses only local HTML, CSS, JavaScript and image files. It contains no a
 
 ## Languages
 
-`assets/languages.json` is the canonical list of 84 languages taken from Pirates Shopping Android 1.0.1. German and English legal texts are available. Other language selections deliberately fall back to English and display a clear notice until a legally competent reviewer approves a complete translation. See `docs/TRANSLATION_STATUS.md`.
+`assets/languages.json` is the canonical list of 84 languages taken from Pirates Shopping Android 1.0.1. Every public page is available in all 84 languages. Page translations are stored in `assets/i18n/*.json`; no external translation service is contacted when a visitor opens the site. See `docs/TRANSLATION_STATUS.md`.
 
 ## Adding an app
 
