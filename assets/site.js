@@ -6,9 +6,9 @@
   let request=0;
   function preferred(){const q=new URLSearchParams(location.search).get('lang');if(q)return q;const h=location.hash.slice(1);return h||document.documentElement.lang||'de'}
   function linkText(ui){
-    document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href')||'';if(h.startsWith('mailto:'))a.textContent=ui.contact;else if(/website\/?(?:#.*)?$/.test(h))a.textContent=ui.websitePrivacy;else if(/music\/?(?:#.*)?$/.test(h))a.textContent='Pirates Music';else if(/shopping\/?(?:#.*)?$/.test(h))a.textContent='Pirates Shopping';else if(h==='../'||h==='../index.html'||h==='index.html')a.textContent=ui.allApps});
-    const header=document.querySelector('header p');if(header)header.textContent=page==='home'?ui.portal:ui.policy;
-    const footer=document.querySelector('footer>div>p');if(footer){const date=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'long'}).format(new Date(Date.UTC(2026,10,30,12)));footer.textContent=`${ui.updated}: ${date}`+(page==='shopping'?' · Pirates Shopping Android 1.0.1':'')}
+    document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href')||'';if(h.startsWith('mailto:')&&ui.contact)a.textContent=ui.contact;else if(/website\/?(?:#.*)?$/.test(h)&&ui.websitePrivacy)a.textContent=ui.websitePrivacy;else if(/music\/?(?:#.*)?$/.test(h))a.textContent='Pirates Music';else if(/shopping\/?(?:#.*)?$/.test(h))a.textContent='Pirates Shopping';else if((h==='../'||h==='../index.html'||h==='index.html')&&ui.allApps)a.textContent=ui.allApps});
+    const header=document.querySelector('header p');const subtitle=page==='home'?ui.portal:ui.policy;if(header&&subtitle)header.textContent=subtitle;
+    const footer=document.querySelector('footer>div>p');if(footer){const date=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'long'}).format(new Date(Date.UTC(2026,10,30,12)));const prefix=ui.updated?`${ui.updated}: `:'';footer.textContent=prefix+date+(page==='shopping'?' · Pirates Shopping Android 1.0.1':'')}
     const label=document.querySelector('label[for="portal-language"]');if(label)label.textContent=ui.language;
   }
   async function setLanguage(code,languages,updateUrl){

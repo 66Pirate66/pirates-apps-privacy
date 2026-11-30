@@ -18,6 +18,9 @@ for(const file of translationFiles){
   for(const code of codes)if(!(code in resource)||resource[code]===''||resource[code]==null)failures.push(`${file}: missing ${code}`);
   if(Object.keys(resource).length!==84)failures.push(`${file}: expected 84 entries, found ${Object.keys(resource).length}`);
 }
+const uiResource=JSON.parse(fs.readFileSync(path.join(root,'assets/i18n/ui.json'),'utf8'));
+for(const [code,values] of Object.entries(uiResource))for(const field of ['language','allApps','websitePrivacy','contact','portal','policy'])if(!String(values[field]||'').trim())failures.push(`assets/i18n/ui.json: empty ${code}.${field}`);
+if(uiResource.ur.contact!=='رابطہ'||uiResource.ur.websitePrivacy!=='اس ویب سائٹ کی رازداری')failures.push('Urdu contact or website privacy label is incorrect');
 
 const htmlFiles=['index.html','shopping/index.html','music/index.html','website/index.html'];
 for(const file of htmlFiles){
