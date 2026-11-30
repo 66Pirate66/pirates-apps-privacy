@@ -4,6 +4,7 @@ import process from 'node:process';
 
 const root=path.resolve(import.meta.dirname,'..');
 const translationFiles=['home','shopping','music','website','ui'].map(x=>`assets/i18n/${x}.json`);
+translationFiles.push('assets/i18n/ui-20261130-4.json');
 const required=['index.html','shopping/index.html','music/index.html','website/index.html','assets/style.css','assets/site.js','assets/languages.json',...translationFiles];
 const failures=[];
 for(const file of required)if(!fs.existsSync(path.join(root,file)))failures.push(`missing ${file}`);
@@ -19,8 +20,10 @@ for(const file of translationFiles){
   if(Object.keys(resource).length!==84)failures.push(`${file}: expected 84 entries, found ${Object.keys(resource).length}`);
 }
 const uiResource=JSON.parse(fs.readFileSync(path.join(root,'assets/i18n/ui.json'),'utf8'));
+const versionedUiResource=JSON.parse(fs.readFileSync(path.join(root,'assets/i18n/ui-20261130-4.json'),'utf8'));
 for(const [code,values] of Object.entries(uiResource))for(const field of ['language','allApps','websitePrivacy','contact','portal','policy'])if(!String(values[field]||'').trim())failures.push(`assets/i18n/ui.json: empty ${code}.${field}`);
 if(uiResource.ur.contact!=='رابطہ'||uiResource.ur.websitePrivacy!=='اس ویب سائٹ کی رازداری')failures.push('Urdu contact or website privacy label is incorrect');
+if(versionedUiResource.ur.contact!=='رابطہ'||versionedUiResource.ur.websitePrivacy!=='اس ویب سائٹ کی رازداری')failures.push('Versioned Urdu contact or website privacy label is incorrect');
 
 const htmlFiles=['index.html','shopping/index.html','music/index.html','website/index.html'];
 for(const file of htmlFiles){
