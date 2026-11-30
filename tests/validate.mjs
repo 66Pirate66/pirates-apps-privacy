@@ -3,7 +3,8 @@ import path from 'node:path';
 import process from 'node:process';
 
 const root=path.resolve(import.meta.dirname,'..');
-const required=['index.html','shopping/index.html','music/index.html','website/index.html','assets/style.css','assets/site.js','assets/languages.json'];
+const translationFiles=['home','shopping','music','website','ui'].map(x=>`assets/i18n/${x}.json`);
+const required=['index.html','shopping/index.html','music/index.html','website/index.html','assets/style.css','assets/site.js','assets/languages.json',...translationFiles];
 const failures=[];
 for(const file of required)if(!fs.existsSync(path.join(root,file)))failures.push(`missing ${file}`);
 
@@ -12,12 +13,18 @@ if(languages.length!==84)failures.push(`expected 84 languages, found ${languages
 const codes=new Set(languages.map(x=>x.code));
 if(codes.size!==languages.length)failures.push('duplicate language codes');
 for(const code of ['ar','he','fa','ur'])if(languages.find(x=>x.code===code)?.dir!=='rtl')failures.push(`${code} is not RTL`);
+for(const file of translationFiles){
+  const resource=JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+  for(const code of codes)if(!(code in resource)||resource[code]===''||resource[code]==null)failures.push(`${file}: missing ${code}`);
+  if(Object.keys(resource).length!==84)failures.push(`${file}: expected 84 entries, found ${Object.keys(resource).length}`);
+}
 
 const htmlFiles=['index.html','shopping/index.html','music/index.html','website/index.html'];
 for(const file of htmlFiles){
   const text=fs.readFileSync(path.join(root,file),'utf8');
   if(!/<meta charset="utf-8">/i.test(text))failures.push(`${file}: UTF-8 declaration missing`);
   if(!/id="de"/.test(text)||!/id="en"/.test(text))failures.push(`${file}: German or English section missing`);
+  if(!text.includes('assets/site.js')&&!text.includes('../assets/site.js'))failures.push(`${file}: language controller missing`);
   for(const match of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     const ref=match[1];
     if(/^(?:https?:|mailto:|#)/.test(ref))continue;
@@ -38,5 +45,5 @@ const siteJs=fs.readFileSync(path.join(root,'assets/site.js'),'utf8');
 for(const forbidden of ['localStorage','sessionStorage','document.cookie','geolocation'])if(siteJs.includes(forbidden))failures.push(`site.js uses ${forbidden}`);
 
 if(failures.length){console.error(failures.join('\n'));process.exit(1)}
-console.log(`OK: ${required.length} required files, ${languages.length} unique languages, ${htmlFiles.length} public routes validated.`);
+console.log(`OK: ${required.length} required files, ${languages.length} complete languages in ${translationFiles.length} resources, ${htmlFiles.length} public routes validated.`);
 
