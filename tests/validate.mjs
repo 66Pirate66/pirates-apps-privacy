@@ -34,6 +34,11 @@ for(const file of htmlFiles){
   }
   for(const match of text.matchAll(/<script[^>]+src="([^"]+)"/g))if(/^https?:/.test(match[1]))failures.push(`${file}: external script ${match[1]}`);
 }
+for(const file of ['index.html','shopping/index.html','website/index.html']){
+  const text=fs.readFileSync(path.join(root,file),'utf8');
+  if(text.includes('music.png'))failures.push(`${file}: Pirates Music icon must only appear on the Music page`);
+}
+if(!fs.readFileSync(path.join(root,'music/index.html'),'utf8').includes('music.png'))failures.push('music/index.html: Music icon missing');
 
 const shopping=fs.readFileSync(path.join(root,'shopping/index.html'),'utf8');
 for(const requiredText of ['1.0.1','Billing Library 9.1.0','AES-256-GCM','PBKDF2-HMAC-SHA256','210.000','210,000']){
